@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "sql-injection-sprintf",
+    "SQL query built with string formatting function (injection risk)",
+    "high",
+    re.compile(r"""(?i)(sprintf|string\.format)\s*\(\s*['"](SELECT|INSERT|UPDATE|DELETE|DROP)\b.*['"]\s*,"""),
+    (".js", ".jsx", ".ts", ".tsx", ".php"),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
