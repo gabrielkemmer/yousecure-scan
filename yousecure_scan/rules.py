@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "insecure-nltk-unpickle",
+    "NLTK TransitionParser.parse() using insecure pickle deserialization",
+    "high",
+    re.compile(r"TransitionParser\.parse\s*\(.*(model|parser_model)\s*=\s*pickle\.load"),
+    (".py",),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
