@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "jwt-no-issuer-audience-validation",
+    "JWT validation missing issuer or audience check",
+    "high",
+    re.compile(r"(?i)(buildJwtOptions|JWTAuth\.create)\([^)]*\b(keystore|keyStore|key_store)\b[^)]*(?!issuer|audience)[^)]*\)"),
+    (".java", ".xml"),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
