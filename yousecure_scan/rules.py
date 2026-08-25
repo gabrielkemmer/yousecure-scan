@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "xss-inline-onclick-untrusted-data",
+    "Untrusted data used directly in inline JavaScript 'onclick' handler (XSS risk)",
+    "high",
+    re.compile(r"""onclick\s*=\s*['"][^'"]*?['"]\s*[+<]\s*['"]?['"]?\s*[+\w.\-_]*(data|value)[+\w.\-_]*['"]?\s*[+<]['"]"""),
+    (".js", ".jsx", ".ts", ".tsx", ".html", ".py"),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
