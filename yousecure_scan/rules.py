@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "ssrf-url-from-user-input",
+    "Server-side request forgery (SSRF) risk: a URL from user input is fetched by the server without validation.",
+    "high",
+    re.compile(r"""(fetch|request|get|post)\s*\(.*(url|uri|link|address).*(_user_input|_from_client|_param|_query_param)\b""", re.IGNORECASE),
+    (),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
