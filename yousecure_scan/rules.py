@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "auth-missing-secret-check",
+    "Authentication middleware missing secret key check",
+    "high",
+    re.compile(r"create_auth_middleware\(\s*auth\s*=\s*['\"]api-key['\"]\s*\).*?(?!PRAISONAI_API_KEY|PRAISONAI_JWT_SECRET)"),
+    (".py",),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
