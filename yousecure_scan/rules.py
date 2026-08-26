@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "disabled-tls-verify-unverified-context",
+    "TLS certificate verification explicitly disabled via unverified context",
+    "high",
+    re.compile(r"ssl\._create_unverified_context\("),
+    (".py",),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
