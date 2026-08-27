@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "reflected-xss-document-title",
+    "Reflected XSS in document.title via unencoded GET parameter",
+    "high",
+    re.compile(r"""(?i)document\.title\s*=\s*['"][^'"]*?\bGET\['[\w-]+'\][^'"]*?['"]"""),
+    (".js", ".jsx", ".ts", ".tsx", ".php"),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
