@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "os-command-injection",
+    "OS Command Injection vulnerability (e.g., using unsanitized input in shell commands)",
+    "high",
+    re.compile(r"""(?i)(subprocess\.run|os\.system|shell_exec|exec|passthru)\s*\(.*?\b(?:input|request|param)\b.*?\)"""),
+    (".py", ".js", ".ts", ".php"),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
