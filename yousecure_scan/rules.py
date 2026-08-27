@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "firebase-otp-bypass",
+    "Missing server-side Firebase OTP validation (authentication bypass)",
+    "high",
+    re.compile(r"process_otp_login\s*\(.*?\b(firebase|otp)\b", re.IGNORECASE),
+    (".php",),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
