@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "sql-injection-numberrange-scope",
+    "SQL injection via numberrange scope with conditions key (Winter CMS pattern)",
+    "high",
+    re.compile(r"""(?i)numberrange(?:\s*=\s*|\s*:\s*)['"]?\s*conditions\s*[:=][^,\]}]*(?<!['"])\s*['"]?[^,\]}]*['"]?\s*"""),
+    (".php",),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
