@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "path-traversal-fs-read",
+    "Path Traversal via dynamic path in file system read operation",
+    "high",
+    re.compile(r"""(?i)\b(fs|path)\.(readfile|readfilesync|createReadStream|access|stat)\s*\(.*?\b(req\.query|req\.params|req\.body|req\.files|decodeURIComponent|atob|Buffer\.from\(.*?,'base64'\))\b"""),
+    (".js", ".jsx", ".ts", ".tsx"),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
