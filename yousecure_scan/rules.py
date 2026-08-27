@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "path-traversal-java-file-op",
+    "Possible path traversal vulnerability with direct use of user input in Java file operations",
+    "high",
+    re.compile(r"""new\s+File\s*\(\s*(dir|filePath|path|filename)\s*\)"""),
+    (".java",),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
