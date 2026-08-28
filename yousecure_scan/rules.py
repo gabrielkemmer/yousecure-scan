@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "os-command-injection-query-param",
+    "OS command injection via URL query parameter key",
+    "high",
+    re.compile(r"""(exec|system|subprocess\.run|os\.popen)\s*\(.*(QUERY_STRING|REQUEST_URI).*['"`]\s*;\s*"""),
+    (".sh", ".py", ".php", ".js", ".ts"),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
