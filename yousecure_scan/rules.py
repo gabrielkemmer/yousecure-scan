@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "sql-injection-param",
+    "SQL query built with direct parameter concatenation (injection risk)",
+    "high",
+    re.compile(r"""\b(SELECT|INSERT|UPDATE|DELETE)\b.*\sWHERE\s.*=\s*['"]?\$?\w+['"]?"""),
+    (),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
