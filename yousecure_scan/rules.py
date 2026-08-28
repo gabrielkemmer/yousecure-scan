@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "insecure-http-url-for-auth",
+    "Authentication/credential transmission over unencrypted HTTP URL",
+    "high",
+    re.compile(r"""(?i)(login|register|auth)\s*\(.*['"]http://[^'"]*['"]"""),
+    (),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
