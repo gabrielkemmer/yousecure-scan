@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "sql-find-in-set-concat",
+    "SQL FIND_IN_SET built with string concatenation (injection risk)",
+    "high",
+    re.compile(r"FIND_IN_SET\s*\(\s*[^,]+\s*,\s*.*?[\'\"]\s*\.\s*\$\w+\s*\.\s*[\'\"]"),
+    (),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
