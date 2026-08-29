@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "ssrf-wp-remote-url-input",
+    "WordPress wp_remote_* function used with user-controlled URL input (SSRF risk)",
+    "high",
+    re.compile(r"wp_remote_(get|post|head|request)\s*\(.*?\b\$_REQUEST\[['\"]?\w+['\"]?\]|\b\$_GET\[['\"]?\w+['\"]?\]|\b\$_POST\[['\"]?\w+['\"]?\]"),
+    (".php",),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
