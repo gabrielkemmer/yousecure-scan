@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "cmd-injection-curl-url",
+    "Command injection via `curl` with user-controlled URL",
+    "high",
+    re.compile(r"""(?i)curl\s+(-\S+\s+)*['"]?\$?\w+['"]?.*(url|uri|host)\s*=?\s*\S*"""),
+    (),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
