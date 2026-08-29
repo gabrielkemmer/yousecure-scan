@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "hardcoded-jwt-secret",
+    "Hardcoded JWT signing secret",
+    "high",
+    re.compile(r"""(?i)(jwt[_-]?(secret|key|signing)|token[_-]?secret)\s*[:=]\s*['"][A-Za-z0-9_\-\/\+=]{16,}['"]"""),
+    ()
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
