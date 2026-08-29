@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "ssrf-custom-host-header",
+    "Server-side request forgery (SSRF) via custom host header",
+    "high",
+    re.compile(r"""(?i)x-portkey-custom-host|host['"]?\s*[:=]\s*['"](http|https|ftp)://\w+"""),
+    (".js", ".jsx", ".ts", ".tsx", ".py", ".java", ".go", ".php", ".rb", ".cs"),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
