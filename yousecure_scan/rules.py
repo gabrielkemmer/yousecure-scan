@@ -156,7 +156,16 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
+    ),    Rule(
+    "sql-blind-injection-trigger",
+    "SQL query built with string formatting/concatenation (blind injection risk, often in update/save operations)",
+    "high",
+    re.compile(
+        r"""(?i)(update|save|insert)\s+.*?\s+set\s+.*?(f['"]|['"].*%s.*['"]\s*%|['"].*\{\}.*['"]\s*\.format)"""
     ),
+    (".py", ".php", ".js", ".ts"),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
