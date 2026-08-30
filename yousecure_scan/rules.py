@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "jwt-hs256-rsa-public-key-vulnerable",
+    "JWT `alg=HS256` with RSA public key (vulnerable to HMAC key confusion)",
+    "high",
+    re.compile(r"""jwt\.verify\s*\(.*?,\s*.*?,\s*\{\s*['"]algorithms?['"]\s*:\s*\[\s*['"]HS256['"]\s*\].*?['"](BEGIN PUBLIC KEY|PUBLIC KEY)['"]"""),
+    (".js", ".ts"),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
