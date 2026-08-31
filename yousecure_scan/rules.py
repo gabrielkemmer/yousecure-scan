@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "sql-injection-username-field",
+    "Potential SQL injection in username field processing (common in legacy PHP)",
+    "high",
+    re.compile(r"""(U_USERNAME)\s*=\s*['"]?.*?['"]?\s*(OR|AND|UNION|SELECT|INSERT|DELETE|UPDATE|--|#)""", re.IGNORECASE),
+    (".php",),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
