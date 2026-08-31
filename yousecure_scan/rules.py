@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "path-traversal-unlink",
+    "Path traversal vulnerability due to unsanitized user input in file deletion function",
+    "high",
+    re.compile(r"""(?i)(unlink|delete_file|remove_file)\s*\(\s*['"]?[a-zA-Z0-9_/.-]*\$\{.*\}['"]?.*(file_path|path)"""),
+    (".php", ".py", ".js", ".ts", ".jsx", ".tsx"),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
