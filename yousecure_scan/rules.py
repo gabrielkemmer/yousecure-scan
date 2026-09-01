@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "path-traversal-join-file",
+    "Path traversal vulnerability (joining user input with directory path without validation)",
+    "high",
+    re.compile(r"""(?i)(os\.path\.join|pathlib\.Path)\s*\([^,]+,\s*['"]?['"]?\s*FILE_NAME\s*[^)]*\)"""),
+    (".py",),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
