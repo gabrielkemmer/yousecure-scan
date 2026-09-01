@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "vue-vhtml-unsanitized",
+    "Vue v-html binding used with potentially unsanitized input",
+    "high",
+    re.compile(r"v-html=\"[^\"]*?(markdown|md|content|message|description)[^\"]*?\""),
+    (".vue", ".js", ".ts", ".jsx", ".tsx"),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
