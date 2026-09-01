@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "ssrf-open-redirect-pattern",
+    "Server-Side Request Forgery or Open Redirect vulnerability via URL parameter",
+    "high",
+    re.compile(r"""(?i)(url|redirect|callback|next|target|dest(ination)?)\s*=\s*['"]?https?://[^'"]+"""),
+    (".js", ".jsx", ".ts", ".tsx", ".py", ".php", ".rb", ".go", ".java", ".cs"),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
