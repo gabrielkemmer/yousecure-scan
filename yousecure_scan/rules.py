@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "sql-injection-get-var-results",
+    "SQL query built with string formatting/concatenation passed to $wpdb->get_var() or $wpdb->get_results() (injection risk)",
+    "high",
+    re.compile(r"""\$wpdb->(get_var|get_results)\s*\(\s*['"]\s*SELECT\s+.*\%s.*['"]\)"""),
+    (".php",),
+)
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
