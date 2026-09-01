@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "sql-injection-columns-param",
+    "Possible SQL injection via 'columns' parameter",
+    "high",
+    re.compile(r"""(GET|POST)\s+['"][^'"]*/api/v\d+/hosts\b[^'"]*columns\s*=\s*[^'"]+['"]"""),
+    (".js", ".jsx", ".ts", ".tsx", ".py", ".java", ".go", ".cs", ".php", ".rb"),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
