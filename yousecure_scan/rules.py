@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "ssrf-smtp-host",
+    "Server-Side Request Forgery via user-controlled SMTP host",
+    "high",
+    re.compile(r"""(?i)(smtp|email)[\w\d_]*host\s*=\s*['"]?[{<]?\$?(_?[a-z][a-z0-9_]*(\[\w+\]|\->\w+)?)['"]?"""),
+    (".php", ".py", ".js", ".ts", ".go", ".java", ".rb", ".cs"),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
