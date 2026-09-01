@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "opensearch-sql-plugin-insecure-deserialization",
+    "OpenSearch SQL plugin configured with a vulnerable cursor pagination component (CVE-2026-83497)",
+    "high",
+    re.compile(r"opensearch-sql-plugin.*cursor-pagination"), # This is a placeholder; a more precise regex would target configuration related to cursor pagination if it's explicitly enabled/disabled or configured in code.
+    (),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
