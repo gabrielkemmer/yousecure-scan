@@ -156,7 +156,14 @@ RULES: list[Rule] = [
         "medium",
         re.compile(r"(?i)if\s*\(\s*(true|1)\s*\)\s*(\{|return)\s*.*?(auth|permission|isAdmin|authorized)", re.MULTILINE),
         (".js", ".jsx", ".ts", ".tsx", ".py"),
-    ),
+    ),    Rule(
+    "ssrf-url-mishandling",
+    "Server-side request forgery (SSRF) due to unchecked URL components from user input",
+    "high",
+    re.compile(r"""(?i)(http(s)?client\.http(s)?request|requests\.request|urllib\.request\.urlopen).*?\burl\b.*?=\s*[^,\]]*?\b(input|request\.args|request\.json|body|data)\b""", re.DOTALL),
+    (".py",),
+),
+
 ]
 
 # Filenames that shouldn't exist in a committed repo at all - checked by
